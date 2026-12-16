@@ -188,7 +188,7 @@ mockIPC(
       case "live_checklist": return checklistState;
       case "get_settings": {
         const ai = { kind: "local", local_url: "http://localhost:11434/v1", local_model: "llama3.1:8b", anthropic_model: "claude-haiku-5-5", compatible_url: "https://api.openai.com/v1", compatible_model: "" };
-        const knowledge = screen === "home" ? { files: [], sources: [], learned: 0, est_tokens: 0 } : { files: knowledgeFiles, sources: docSources, learned: 2, est_tokens: 627_400 };
+        const knowledge = { files: knowledgeFiles, sources: docSources, learned: 2, est_tokens: 627_400 };
         return { ai, has_anthropic_key: false, has_compatible_key: false, has_api_key: true, provider_label: "On this Mac · llama3.1:8b", knowledge, app_version: "0.2.0" };
       }
       case "get_project": {

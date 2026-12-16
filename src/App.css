@@ -2253,3 +2253,21 @@ input.field.num-field { flex: none; width: 60px; padding-right: 4px; text-align:
 .ob-two .ob-card { align-items: center; min-height: 56px; }
 /* The email's subject is a field of normal height (a field in a column would otherwise be squeezed). */
 input.field.email-subject { flex: none; width: 100%; font-weight: 600; }
+
+/* Settings → AI and the welcome's AI step (AiSettings.tsx): one field per line. */
+.ai-chooser { display: grid; gap: 14px; width: 100%; max-width: 560px; padding: 4px 0; }
+.ai-chooser .segmented { justify-self: start; }
+.ai-field { display: grid; gap: 6px; }
+.ai-field > span { font-size: var(--text-label); font-weight: 600; color: var(--ink-2); }
+.ai-field .field { width: 100%; }
+.ai-key { display: flex; gap: 8px; align-items: center; }
+.ai-key .field { flex: 1; }
+.ai-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: -6px; }
+.ai-help { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--text-small); color: var(--ink-2); }
+.ai-help code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; padding: 2px 6px; border-radius: 6px; background: var(--ink-wash, rgba(127, 127, 127, 0.14)); }
+.ai-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ai-actions .ok-text, .ai-actions .error-text { display: inline-flex; align-items: center; gap: 6px; }
+/* The welcome's three words: pills in a row. */
+.ob-badges { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ob-badges li { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line, rgba(127, 127, 127, 0.25)); color: var(--ink-2); font-size: var(--text-small); }
+.ob-badges li svg { color: var(--brand); }
