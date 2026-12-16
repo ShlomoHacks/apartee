@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 256">
+  <g transform="translate(16 32) scale(0.75)">
+  <path d="M177.43 50 A64 64 0 1 0 122 146 L122 110 A28 28 0 1 1 146.25 68 Z"/>
+  <path d="M134 110 A64 64 0 1 1 78.57 206 L109.75 188 A28 28 0 1 0 134 146 Z"/>
+  </g>
+  <text x="230" y="168" font-family="Helvetica Neue" font-weight="700" font-size="124" letter-spacing="-4">SePower</text>
+</svg>

@@ -1,0 +1,116 @@
+[package]
+name = "apartee"
+version = "0.2.0"
+description = "Apartee: a Mac copilot for sales demos"
+authors = ["Apartee"]
+edition = "2021"
+
+[lib]
+# The `_lib` suffix keeps the lib name distinct from the bin name (Windows quirk).
+name = "apartee_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+symphonia = { version = "0.5.5", default-features = false, features = ["aac", "isomp4", "mp3", "wav", "pcm", "flac", "ogg", "vorbis"] }
+# Knowledge from PDF, Word and web pages (converted to Markdown on the Mac).
+pdf-extract = "0.12"
+htmd = "0.5"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+roxmltree = "0.21"
+base64 = "0.22"
+# Speaker separation: Nemotron 3 Diarization (streaming, 8 speakers) on ONNX Runtime.
+ort = { version = "2.0.0-rc.15", features = ["coreml"] }
+realfft = "3.5"
+# Meaning-based knowledge search (small local embedding model, CPU).
+candle-core = { version = "0.11", features = ["accelerate"] }
+candle-nn = { version = "0.11", features = ["accelerate"] }
+candle-transformers = { version = "0.11", features = ["accelerate"] }
+tokenizers = { version = "0.22", default-features = false, features = ["onig"] }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-opener = "2"
+# In-app updates (build plan, card 12.2), from GitHub releases.
+tauri-plugin-updater = "2"
+# Rust function names in macOS crash reports (card 12.3).
+rustc-demangle = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1.0"
+log = "0.4"
+tauri-plugin-log = "2"
+# Audio
+cpal = "0.15.3"
+ringbuf = "0.4.8"
+rubato = "0.15.0"
+# Model download
+# Native roots (pilot audit MAC-3): a company's TLS-inspecting proxy, trusted in the Keychain, works too.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots", "stream"] }
+libc = "0.2"
+futures-util = "0.3"
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "io-util", "sync", "time"] }
+# API key storage in the macOS Keychain
+keyring = { version = "3", features = ["apple-native"] }
+aes-gcm = "0.10"
+
+# Speech recognition (Canary) and voice activity detection (Silero), one native runtime.
+[target.'cfg(all(target_os = "macos", target_arch = "aarch64"))'.dependencies]
+transcribe-cpp = { version = "0.4", default-features = false, features = ["metal"] }
+
+[target.'cfg(not(all(target_os = "macos", target_arch = "aarch64")))'.dependencies]
+transcribe-cpp = { version = "0.4", default-features = false }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# System audio via a Core Audio process tap (macOS 14.4+).
+cidre = { git = "https://github.com/yury/cidre", rev = "a9587fa", features = ["av"] }
+# The floating copilot as a non-activating panel (shows over full-screen apps),
+# and the clipboard. Same versions Tauri already uses.
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", features = ["NSString", "NSArray", "NSDate", "NSURL", "NSEnumerator"] }
+# Completion blocks for EventKit's permission request (build plan, card 6.3).
+block2 = "0.6"
+objc2-app-kit = { version = "0.3", features = ["NSPanel", "NSWindow", "NSResponder", "NSPasteboard"] }
+
+[dev-dependencies]
+hound = "3.5"
+# Anonymising eval cases exported from real calls (copilot/eval_export.rs).
+regex = "1"
+
+# Development builds: keep line numbers for our own code's crash reports,
+# no full debug data (it made target/debug ~9 GB). Doesn't affect the app.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# The search model runs ~10x slower unoptimised: optimise it even in dev builds.
+[profile.dev.package.candle-core]
+opt-level = 3
+[profile.dev.package.candle-nn]
+opt-level = 3
+[profile.dev.package.candle-transformers]
+opt-level = 3
+[profile.dev.package.tokenizers]
+opt-level = 3
+[profile.dev.package.realfft]
+opt-level = 3
+[profile.dev.package.rustfft]
+opt-level = 3
+[profile.dev.package.gemm]
+opt-level = 3
+[profile.dev.package.gemm-f32]
+opt-level = 3
+[profile.dev.package.gemm-common]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+# Function names stay (crash reports, card 12.3 need them); debug info goes.
+strip = "debuginfo"

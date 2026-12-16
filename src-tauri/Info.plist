@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Apartee turns your voice into text on your Mac during calls. Audio is never saved or sent anywhere.</string>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>Apartee reads your calendar to know when your customer calls start and who's on them. Nothing leaves your Mac.</string>
+    <key>NSCalendarsUsageDescription</key>
+    <string>Apartee reads your calendar to know when your customer calls start and who's on them. Nothing leaves your Mac.</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>Apartee turns the other side of your calls into text on your Mac, in Zoom, Meet, Teams or any call app, to suggest answers. Audio is never saved or sent anywhere.</string>
+</dict>
+</plist>

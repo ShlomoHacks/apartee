@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 256">
+  <g transform="translate(16 32) scale(0.75)">
+  <g transform="translate(4 0)">
+  <path d="M144 40 H72 A56 56 0 0 0 16 96 V240 L68 212 H160 A56 56 0 0 0 216 156 V112 H180 V156 A20 20 0 0 1 160 176 H52 V96 A20 20 0 0 1 72 76 H144 Z"/>
+  <rect x="160" y="24" width="72" height="72" rx="20"/>
+  </g>
+  </g>
+  <text x="232" y="172" font-family="Helvetica Neue" font-weight="700" font-size="132" letter-spacing="-5">apartee</text>
+</svg>
