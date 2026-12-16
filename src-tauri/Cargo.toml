@@ -1,6 +1,6 @@
 [package]
 name = "apartee"
-version = "0.2.0"
+version = "0.2.1"
 description = "Apartee: a Mac copilot for sales demos"
 authors = ["Apartee"]
 edition = "2021"
